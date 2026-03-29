@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaloriya App</title>
+</head>
+<body style="font-family:sans-serif; text-align:center; padding:20px;">
+
+<h2>🥗 Kaloriya hisoblash</h2>
+
+<input id="food" placeholder="Ovqat nomi"><br><br>
+<input id="grams" type="number" placeholder="Gram"><br><br>
+
+<button onclick="calc()">Hisoblash</button>
+
+<p id="result"></p>
+
+<script>
+const foods = {
+  osh: 1.5,
+  non: 2.5,
+  cola: 0.42,
+  tovuq: 2.39
+};
+function calc() {
+  let food = document.getElementById("food").value.toLowerCase();
+  let grams = document.getElementById("grams").value;
+
+  if (!foods[food]) {
+    document.getElementById("result").innerText = "Topilmadi ❌";
+    return;
+  }
+
+  let result = foods[food] * grams;
+  document.getElementById("result").innerText = result + " kcal 🔥";
+}
+</script>
+
+</body>
+</html>
